@@ -8,9 +8,7 @@ $videojocs = $stmt->fetchAll();
 <?php
 require_once('config.php');
 $pdo = db();
-// ----------------------------------------------------
-// PROCESSAR EL FORMULARI
-// ----------------------------------------------------
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $nom = $_POST['nom'];
   $descripcio = $_POST['descripcio'];
@@ -30,9 +28,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ]);
   echo '<p>Personatge creat correctament!</p>';
 }
-// ----------------------------------------------------
-// OBTENIR VIDEOJOCS PER AL SELECT
-// ----------------------------------------------------
+
+
 $sql = 'SELECT id, nom FROM videojocs ORDER BY nom';
 $stmt = $pdo->query($sql);
 $videojocs = $stmt->fetchAll();
